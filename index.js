@@ -8,10 +8,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let favorites = [];
 
-  document.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const word = wordInput.value.trim();
+  async function fetchWord(word){
+   
     wordInput.value = "";
 
     resultBox.innerHTML = `<p class="loading">Loading...</p>`;
@@ -27,7 +25,9 @@ document.addEventListener("DOMContentLoaded", function () {
       console.error(error);
       resultBox.innerHTML = `<p class="error">❌${error.message}</p>`;
     }
-  });
+  
+}
+
 
   function displayResult(wordData) {
     if (!wordData) return;
@@ -82,4 +82,15 @@ document.addEventListener("DOMContentLoaded", function () {
       .join("");
   }
 
+  searchForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const word = wordInput.value.trim();
+  if (word) {
+  const data = await fetchWord(word);
+  if (data && Array.isArray(data) && data.length > 0) {
+    displayResult(data[0]);
+  }
+  wordInput.value = "";
+  }
+  });
 });
